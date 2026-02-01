@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FOSSEE Task 2 - Arduino Simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://unpkg.com/@wokwi/elements@1.9.1/dist/wokwi-elements.bundle.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="palette">
+      <h3>Parts</h3>
+      <wokwi-arduino-uno class="item" draggable="true"></wokwi-arduino-uno>
+      <wokwi-led color="red" class="item" draggable="true"></wokwi-led>
+      <wokwi-pushbutton color="green" class="item" draggable="true"></wokwi-pushbutton>
+    </div>
+
+    <div class="main">
+      <div class="toolbar">
+        <button id="layoutBtn">Layout View</button>
+        <button id="codeBtn">Code View</button>
+      </div>
+
+      <div class="pin-panel">
+        <label>LED Pin: <select id="ledPin"></select></label>
+        <label>Button Pin: <select id="btnPin"></select></label>
+        <div id="warning" class="warning hidden">Same pin not allowed!</div>
+      </div>
+
+      <div id="canvas" class="canvas">
+        <svg id="wires"></svg>
+      </div>
+
+      <div id="codePanel" class="code-panel hidden">
+        <h3>Generated Arduino Code</h3>
+        <pre><code id="code"></code></pre>
+      </div>
+
+      <div class="buttons">
+        <button id="startBtn">Start Simulation</button>
+        <button id="stopBtn">Stop Simulation</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
